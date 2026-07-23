@@ -7,32 +7,22 @@ using QuestPDF.Infrastructure;
 Console.WriteLine("Hello, World!");
 
 List<Func<Flashcard>> fcards = [
-    () => Flashcard.FromSvgFile(@"t:\My Drive\teaching\kindergarten\flashcard pictures\acorn.svg"),
-    () => Flashcard.FromRasterFile(@"t:\My Drive\teaching\kindergarten\flashcard pictures\sky.jpg"),
-    () => Flashcard.FromRasterFile(@"t:\My Drive\teaching\kindergarten\flashcard pictures\forest.jpg"),
-    () => Flashcard.FromRasterFile(@"t:\My Drive\teaching\kindergarten\flashcard pictures\grass.png"),
-    () => Flashcard.FromSvgFile(@"t:\My Drive\teaching\kindergarten\flashcard pictures\mushroom.svg"),
+    () => Flashcard.FromRasterFile(@"t:\My Drive\teaching\kindergarten\flashcard pictures\friends.jpg"),
+    () => Flashcard.FromRasterFile(@"t:\My Drive\teaching\kindergarten\flashcard pictures\family.png"),
+    () => Flashcard.FromSvgFile(@"t:\My Drive\teaching\kindergarten\flashcard pictures\candle.svg"),
+    () => Flashcard.FromRasterFile(@"t:\My Drive\teaching\kindergarten\flashcard pictures\baubles.jpg"),
 ];
 
 
-var flashCards = CardSet.AbsoluteGrid([
-        fcards[0]().WithCustomCellStyle(c => c.Padding(20)),
-        fcards[1]().WithCustomCellStyle(c => c.Padding(20)),
-        fcards[2]().WithCustomCellStyle(c => c.Padding(20)),
-        fcards[3]().WithCustomCellStyle(c => c.Padding(20)),
-        fcards[4]().WithCustomCellStyle(c => c.Padding(20)),
-    ],
+var flashCards = CardSet.AbsoluteGrid(
+    [.. fcards.Select(fc => fc().WithCustomCellStyle(c => c.Padding(20)))],
     cellWidth: PageSizes.A4.Width,
     cellHeight: PageSizes.A4.Height / 2 - 20,
     contentWidth: PageSizes.A4.Width 
 );
 
 var cubeCards = CardSet.AbsoluteGrid([
-        fcards[0]().WithCustomCellStyle(c => c.Padding(8)),
-        fcards[1]().WithCustomCellStyle(c => c.Padding(8)),
-        fcards[2]().WithCustomCellStyle(c => c.Padding(8)),
-        fcards[3]().WithCustomCellStyle(c => c.Padding(8)),
-        fcards[4]().WithCustomCellStyle(c => c.Padding(8)),
+        .. fcards.Select(fc => fc().WithCustomCellStyle(c => c.Padding(8))),
     ],
     //cube
     cellWidth: 80f.ToPoints(Unit.Millimetre),
@@ -41,11 +31,7 @@ var cubeCards = CardSet.AbsoluteGrid([
 );
 
 var fishCards = CardSet.AbsoluteGrid([
-        fcards[0]().WithCustomCellStyle(c => c.Padding(4)),
-        fcards[1]().WithCustomCellStyle(c => c.Padding(4)),
-        fcards[2]().WithCustomCellStyle(c => c.Padding(4)),
-        fcards[3]().WithCustomCellStyle(c => c.Padding(4)),
-        fcards[4]().WithCustomCellStyle(c => c.Padding(4)),
+        .. fcards.Select(fc => fc().WithCustomCellStyle(c => c.Padding(4))),
     ],
     //fishing
     cellWidth: 40f.ToPoints(Unit.Millimetre),
@@ -54,7 +40,7 @@ var fishCards = CardSet.AbsoluteGrid([
 );
 
 var cardCollection = new CardCollection(
-    cardSets: [flashCards, fishCards, cubeCards],
+    cardSets: [flashCards, cubeCards, fishCards],
     pageSetup: page =>
     {
         page.Size(PageSizes.A4);
