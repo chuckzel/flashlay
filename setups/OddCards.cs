@@ -9,21 +9,34 @@ using QuestPDF.Fluent;
 using QuestPDF.Helpers;
 using QuestPDF.Infrastructure;
 
-var flstring = @"t:\My Drive\teaching\kindergarten\july\week 4\muskox.jpg t:\My Drive\teaching\kindergarten\july\week 4\narwhal.jpg t:\My Drive\teaching\kindergarten\july\week 4\orca.jpg t:\My Drive\teaching\kindergarten\july\week 4\puffin.jpg t:\My Drive\teaching\kindergarten\july\week 4\seal.jpg";
+var flstring = @"t:\My Drive\teaching\kindergarten\August\Antartica\pictures\snowball.png t:\My Drive\teaching\kindergarten\August\Antartica\pictures\iceberg.png t:\My Drive\teaching\kindergarten\August\Antartica\pictures\igloo.png t:\My Drive\teaching\kindergarten\August\Antartica\pictures\penguin.jpg t:\My Drive\teaching\kindergarten\August\Antartica\pictures\seal.jpg";
 List<Func<IEnumerable<Func<Flashcard>>, CardSet>> setups = [
     //A5CardSet(),
     //OddCardSet(90f, 90f, 6f),
     //OddCardSet(60f, 60f, 28f), //egg animals
-    OddCardSet(40f, 40f, 4f, 4),
+    //OddCardSet(40f, 40f, 4f, 4),
     //OddCardSet(60f, 60f, 6f, 1, false), //cube?
     //OddCardSet(20f, 20f, 2f, 5),
     //OddCardSet(20f, 20f, 1f, 2),
     //OddCardSet(70f, 70f, 7f), //4x2 pics on 1 page
-    //OddCardSet(80f, 80f, 7f), //3x2 pics on 1 page
+    OddCardSet(80f, 80f, 7f), //3x2 pics on 1 page
     //OddCardSet(90f, 90f, 6f), //2x2 pics on 1 page
     ];
+bool addSilhouettes = true;
+int blankSeparation = 1;
+
 
 var paths = Regex.Split(flstring, @" (?=[a-zA-Z]\:\\)");
+
+var silhouettePaths = paths.Select(p => Path.Combine(
+    Path.GetDirectoryName(p)!,
+    Path.GetFileNameWithoutExtension(p) + "-s.png"
+)).ToList();
+
+var blankImagePath = "C:\\Users\\chuckzel\\work\\flashlay\\blank-image-1x1.png";
+
+if (addSilhouettes) paths = [.. paths, .. Enumerable.Repeat(blankImagePath, blankSeparation), .. silhouettePaths];
+
 List<Func<Flashcard>> fcards = [
     .. paths.Select(p => (Func<Flashcard>)(() => Flashcard.FromRasterFile(p))),
 ];
